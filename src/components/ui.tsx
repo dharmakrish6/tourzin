@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { IconCheckCircle, IconChevron, IconShield } from "./Icons";
+import { SITE } from "@/lib/constants";
 
 export function VerifiedBadge({ small = false }: { small?: boolean }) {
   return (
@@ -14,14 +15,17 @@ export function VerifiedBadge({ small = false }: { small?: boolean }) {
 }
 
 export function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
+  // Google requires `item` (an absolute URL) on every crumb except the last,
+  // so drop non-final crumbs that have no link (e.g. "Vehicles" with no index page).
+  const ldItems = items.filter((it, i) => it.href || i === items.length - 1);
   const ld = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((it, i) => ({
+    itemListElement: ldItems.map((it, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: it.label,
-      ...(it.href ? { item: it.href } : {}),
+      ...(it.href ? { item: new URL(it.href, SITE.url).toString() } : {}),
     })),
   };
   return (
