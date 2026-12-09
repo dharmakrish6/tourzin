@@ -95,7 +95,13 @@ export const firebaseRepository: Repository = {
   },
 
   signIn: async () => {
-    const cred = await signInWithPopup(auth, new GoogleAuthProvider());
+    const cred = await signInWithPopup(auth, new GoogleAuthProvider()).catch((e: { code?: string; message?: string }) => {
+      if (e.code === "auth/unauthorized-domain")
+        throw new Error(`Sign-in isn't enabled for ${location.hostname}. Add it in Firebase console → Authentication → Settings → Authorized domains.`);
+      if (e.code === "auth/popup-blocked") throw new Error("The browser blocked the sign-in popup — allow popups for this site and try again.");
+      if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") throw new Error("Sign-in was cancelled.");
+      throw e;
+    });
     const staff = await staffFor(cred.user);
     if (!staff) { await fbSignOut(auth); throw new Error(`${cred.user.email} is not a Tourzin staff account. Ask an admin to add you in Users & Roles.`); }
     return staff;
