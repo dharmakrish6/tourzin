@@ -79,48 +79,52 @@ export function Header() {
   }, [menu]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-3 focus:py-2 focus:text-white">
-        Skip to content
-      </a>
-      <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[72px]">
-        <Logo />
-        <nav aria-label="Main" className="hidden items-center lg:flex">
-          <Dropdown label="Vehicles" items={vehicleLinks} />
-          <Dropdown label="Locations" items={locationLinks} />
-          {simple.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`rounded-lg px-3 py-2 text-[15px] font-medium hover:text-blue ${path?.startsWith(l.href) ? "text-blue" : "text-ink"}`}
-            >
-              {l.label}
+    <>
+      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-3 focus:py-2 focus:text-white">
+          Skip to content
+        </a>
+        <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[72px]">
+          <Logo />
+          <nav aria-label="Main" className="hidden items-center lg:flex">
+            <Dropdown label="Vehicles" items={vehicleLinks} />
+            <Dropdown label="Locations" items={locationLinks} />
+            {simple.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`rounded-lg px-3 py-2 text-[15px] font-medium hover:text-blue ${path?.startsWith(l.href) ? "text-blue" : "text-ink"}`}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <Link href="/for-operators/#join" className="btn btn-secondary btn-sm hidden xl:inline-flex">
+              List Your Vehicle
             </Link>
-          ))}
-        </nav>
-        <div className="flex items-center gap-2">
-          <Link href="/for-operators/#join" className="btn btn-secondary btn-sm hidden xl:inline-flex">
-            List Your Vehicle
-          </Link>
-          <Link href="/let-tourzin-help/" className="btn btn-blue btn-sm whitespace-nowrap lg:hidden xl:inline-flex">
-            Quick Booking
-          </Link>
-          {/* Phones get Quick Booking up top — the search form is already on the page */}
-          <Link href="/search/" className="btn btn-primary btn-sm hidden sm:inline-flex">
-            Search Vehicles
-          </Link>
-          <button
-            type="button"
-            className="-mr-2 grid h-11 w-11 place-items-center rounded-lg text-navy lg:hidden"
-            aria-label={menu ? "Close menu" : "Open menu"}
-            aria-expanded={menu}
-            onClick={() => setMenu((m) => !m)}
-          >
-            {menu ? <IconX size={24} /> : <IconMenu size={24} />}
-          </button>
+            <Link href="/let-tourzin-help/" className="btn btn-blue btn-sm whitespace-nowrap lg:hidden xl:inline-flex">
+              Quick Booking
+            </Link>
+            {/* Phones get Quick Booking up top — the search form is already on the page */}
+            <Link href="/search/" className="btn btn-primary btn-sm hidden sm:inline-flex">
+              Search Vehicles
+            </Link>
+            <button
+              type="button"
+              className="-mr-2 grid h-11 w-11 place-items-center rounded-lg text-navy lg:hidden"
+              aria-label={menu ? "Close menu" : "Open menu"}
+              aria-expanded={menu}
+              onClick={() => setMenu((m) => !m)}
+            >
+              {menu ? <IconX size={24} /> : <IconMenu size={24} />}
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
+      {/* Outside <header>: its backdrop-filter would become the containing block
+          for this fixed panel and collapse it to zero height. */}
       {menu && (
         <div className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-white lg:hidden">
           <nav aria-label="Mobile" className="container-x space-y-6 py-6">
@@ -166,6 +170,6 @@ export function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
