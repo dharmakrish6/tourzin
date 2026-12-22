@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { DISTRICTS, VEHICLE_CATEGORIES } from "@/lib/constants";
-import { DEFAULT_SITE_CONFIG } from "@/lib/data/content";
+import { SupportText } from "./SupportContact";
 import { Logo } from "./Logo";
 
 const cols: { title: string; links: { href: string; label: string }[] }[] = [
@@ -60,9 +60,9 @@ export function Footer() {
             Tamil Nadu&apos;s marketplace for tourist vehicles. Discover, compare and contact operators directly.
           </p>
           <p className="text-sm text-white/70">
-            {DEFAULT_SITE_CONFIG.supportPhone}
+            <SupportText field="supportPhone" />
             <br />
-            {DEFAULT_SITE_CONFIG.supportEmail}
+            <SupportText field="supportEmail" />
           </p>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">

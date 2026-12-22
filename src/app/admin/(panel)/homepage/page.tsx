@@ -94,7 +94,7 @@ export default function HomepageConfig() {
           <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" className="h-4 w-4" checked={c.trialVisible} onChange={(e) => setC({ ...c, trialVisible: e.target.checked })} /> Show operators on Trial / Pending Payment publicly</label>
         </section>
       </div>
-      <p className="mt-4 text-xs text-muted">Note: public pages pick up support contact changes from data at runtime only where noted; footer/contact copy is static in this MVP build.</p>
+      <p className="mt-4 text-xs text-muted">Support contact changes appear on the Contact page, footer, homepage and Let Tourzin Help as soon as you save.</p>
     </>
   );
 }

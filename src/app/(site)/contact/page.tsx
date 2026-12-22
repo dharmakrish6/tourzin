@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { IconClock, IconMail, IconPhone, IconWhatsApp } from "@/components/Icons";
 import { PageHero } from "@/components/ui";
-import { DEFAULT_SITE_CONFIG as cfg } from "@/lib/data/content";
+import { SupportLink, SupportText } from "@/components/SupportContact";
 
 export const metadata: Metadata = {
   title: "Contact Tourzin",
@@ -18,10 +18,10 @@ export default function ContactPage() {
         <ContactForm />
         <aside className="card h-fit space-y-5 p-6">
           <h2 className="h3">Reach us directly</h2>
-          <p className="flex items-center gap-3"><IconPhone className="text-blue" /> <a href={`tel:${cfg.supportPhone.replace(/\s/g, "")}`} className="hover:underline">{cfg.supportPhone}</a></p>
-          <p className="flex items-center gap-3"><IconWhatsApp className="text-whatsapp" /> <a href={`https://wa.me/${cfg.supportWhatsapp}`} className="hover:underline" target="_blank" rel="noopener noreferrer">WhatsApp us</a></p>
-          <p className="flex items-center gap-3"><IconMail className="text-blue" /> <a href={`mailto:${cfg.supportEmail}`} className="hover:underline">{cfg.supportEmail}</a></p>
-          <p className="flex items-center gap-3"><IconClock className="text-blue" /> {cfg.businessHours}</p>
+          <p className="flex items-center gap-3"><IconPhone className="text-blue" /> <SupportLink kind="phone" className="hover:underline" /></p>
+          <p className="flex items-center gap-3"><IconWhatsApp className="text-whatsapp" /> <SupportLink kind="whatsapp" className="hover:underline" /></p>
+          <p className="flex items-center gap-3"><IconMail className="text-blue" /> <SupportLink kind="email" className="hover:underline" /></p>
+          <p className="flex items-center gap-3"><IconClock className="text-blue" /> <SupportText field="businessHours" /></p>
         </aside>
       </section>
     </>
